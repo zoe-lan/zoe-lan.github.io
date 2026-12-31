@@ -1,6 +1,6 @@
 # zoe-lan.github.io
 
-Portfolio of Zoe Lan, AI product manager in Singapore. Plain HTML, CSS and JavaScript, with no build step.
+Portfolio of Zoe (Xiaojin) Lan, AI product manager in Singapore. Plain HTML, CSS and JavaScript, with no build step.
 
 | File | What it holds |
 | --- | --- |

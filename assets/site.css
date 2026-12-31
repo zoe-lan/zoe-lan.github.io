@@ -44,7 +44,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top { position: sticky; top: 0; z-index: 10; background: var(--sky); padding: 0 clamp(20px, 5vw, 72px); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding: 12px 0; }
 .top a { color: var(--ink); }
-.top .name { margin-right: auto; padding: 8px 0; font-size: 19px; font-weight: 700; text-decoration: none; }
+.top .name { margin-right: auto; padding: 6px 0; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+/* On the homepage the name joins the header once the large one has scrolled away. */
+.top.home .name, .top.home .btn { transition: opacity .25s, visibility .25s, background-color .2s; }
+.js .top.home:not(.past) .name { opacity: 0; visibility: hidden; }
 .top nav { display: flex; gap: 26px; font-size: 16px; }
 .top nav a, .foot nav a { padding: 9px 0; color: var(--ink); text-decoration: none; background: linear-gradient(var(--coral), var(--coral)) 0 calc(100% - 6px) / 0 3px no-repeat; transition: background-size .25s; }
 .top nav a:hover, .foot nav a:hover { background-size: 100% 3px; }
@@ -52,8 +55,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Opening */
 .open { padding: clamp(22px, 3vw, 40px) clamp(20px, 5vw, 72px) clamp(52px, 5vw, 72px); }
-.open .wrap > h1 { font-size: clamp(36px, 3.7vw, 52px); }
-.role { margin-top: 14px; font-size: clamp(19px, 1.75vw, 22px); line-height: 1.35; font-weight: 600; }
+.open .wrap > h1 { font-size: clamp(30px, 9.4vw, 56px); }
+.claim { margin-top: 12px; font-size: clamp(25px, 2.5vw, 34px); line-height: 1.18; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+.role { margin-top: 14px; font-size: clamp(19px, 1.75vw, 22px); line-height: 1.35; font-weight: 600; text-wrap: balance; }
+.nb, .top a { white-space: nowrap; }
 .open .say { margin-top: 6px; font-size: 18px; text-wrap: pretty; }
 
 /* Zoom under the pointer */
@@ -215,6 +220,7 @@ dialog[open] { animation: grow .28s cubic-bezier(.2, .8, .2, 1); }
 /* Footer */
 .foot .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 30px 64px; }
 .foot h2 { font-size: clamp(30px, 3.6vw, 46px); max-width: 15em; }
+.hear { margin-top: 14px; }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; font-size: clamp(18px, 2vw, 22px); font-weight: 500; }
 .mail a { overflow-wrap: anywhere; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 600; }
@@ -288,7 +294,12 @@ dialog[open] { animation: grow .28s cubic-bezier(.2, .8, .2, 1); }
 .after p { margin-top: 8px; }
 
 @media (max-width: 760px) {
-  .top nav { order: 3; width: 100%; gap: 20px; }
+  .top nav { order: 3; width: 100%; gap: clamp(10px, 4.4vw, 20px); }
+  .top .name { font-size: 22px; }
+  /* Phones: the name and Contact row waits above the screen, then slides in. */
+  .js .top.home { margin-top: -50px; transition: transform .25s ease-out; }
+  .js .top.home:not(.past):not(:focus-within) { transform: translateY(-50px); }
+  .js .top.home:not(.past):not(:focus-within) .btn { opacity: 0; }
   .brief { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .brief dd + dt { margin-top: 10px; }
   .case { grid-template-columns: minmax(0, 1fr); gap: 14px; }

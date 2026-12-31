@@ -1,9 +1,13 @@
-// Interactions for Zoe Lan's portfolio. No libraries, no build step.
+// Interactions for Zoe (Xiaojin) Lan's portfolio. No libraries, no build step.
 {
   const $ = (q, el = document) => el.querySelector(q);
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const hover = matchMedia('(hover: hover)');
+
+  // The name moves into the header once the large one is out of sight.
+  const me = $('#me');
+  if (me) new IntersectionObserver(([e]) => $('.top').classList.toggle('past', !e.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe(me);
 
   // Pictures zoom towards the pointer.
   const ZOOM = 1.8;
