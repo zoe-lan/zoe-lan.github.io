@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zoe-lan.github.io/sitemap.xml
