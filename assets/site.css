@@ -41,7 +41,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip:focus { left: 16px; top: 12px; z-index: 20; background: #fff; padding: 10px 14px; }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 10; background: var(--sky); padding: 0 clamp(20px, 5vw, 72px); }
+.top { position: sticky; top: 0; z-index: 10; background: var(--sky); box-shadow: 0 1px var(--sky); padding: 0 clamp(20px, 5vw, 72px); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding: 12px 0; }
 .top a { color: var(--ink); }
 .top .name { margin-right: auto; padding: 6px 0; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
